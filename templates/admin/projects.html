@@ -1,0 +1,105 @@
+{% extends "admin/base.html" %}
+{% block title %}Manage Projects{% endblock %}
+
+{% block content %}
+<div class="admin-topbar">
+  <h2 style="margin:0;">Projects</h2>
+  <button class="btn-glow" data-bs-toggle="modal" data-bs-target="#addProjectModal"><i class="fa-solid fa-plus"></i> Add Project</button>
+</div>
+
+<div class="glass" style="padding:10px 26px; border-radius:20px;">
+  <table class="admin-table">
+    <thead><tr><th>Title</th><th>Category</th><th>Featured</th><th style="text-align:right;">Actions</th></tr></thead>
+    <tbody>
+      {% for p in projects %}
+      <tr>
+        <td><strong>{{ p.title }}</strong></td>
+        <td>{{ p.category }}</td>
+        <td>{% if p.featured %}<span class="badge-soft badge-read">Yes</span>{% else %}<span style="color:var(--slate-dim);">No</span>{% endif %}</td>
+        <td style="text-align:right;">
+          <button class="btn-ghost" style="padding:7px 14px; font-size:0.8rem;" data-bs-toggle="modal" data-bs-target="#editModal{{ p.id }}"><i class="fa-solid fa-pen"></i> Edit</button>
+          <form method="POST" action="{{ url_for('admin.delete_project', project_id=p.id) }}" style="display:inline;" onsubmit="return confirm('Delete this project?');">
+            <button class="btn-ghost" style="padding:7px 14px; font-size:0.8rem; color:#f87171; border-color:rgba(248,113,113,0.3);"><i class="fa-solid fa-trash"></i></button>
+          </form>
+        </td>
+      </tr>
+      {% else %}
+      <tr><td colspan="4" style="text-align:center; color:var(--slate-dim);">No projects yet. Add your first one!</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<!-- Add modal -->
+<div class="modal fade" id="addProjectModal" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content" style="background:var(--bg-panel); color:var(--ice); border:1px solid var(--glass-border);">
+      <form method="POST" action="{{ url_for('admin.add_project') }}" enctype="multipart/form-data">
+        {{ form.hidden_tag() }}
+        <div class="modal-header" style="border-color:rgba(255,255,255,0.08);">
+          <h5 class="modal-title">Add New Project</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div class="mb-3">{{ form.title.label(class="form-label") }}{{ form.title(class="form-control", style="background:rgba(255,255,255,0.04); border:1px solid var(--glass-border); color:var(--ice);") }}</div>
+          <div class="mb-3">{{ form.description.label(class="form-label") }}{{ form.description(class="form-control", rows="3", style="background:rgba(255,255,255,0.04); border:1px solid var(--glass-border); color:var(--ice);") }}</div>
+          <div class="row">
+            <div class="col-md-6 mb-3">{{ form.category.label(class="form-label") }}{{ form.category(class="form-select", style="background:rgba(255,255,255,0.04); border:1px solid var(--glass-border); color:var(--ice);") }}</div>
+            <div class="col-md-6 mb-3">{{ form.tech_stack.label(class="form-label") }}{{ form.tech_stack(class="form-control", placeholder="Python, Flask, SQLite", style="background:rgba(255,255,255,0.04); border:1px solid var(--glass-border); color:var(--ice);") }}</div>
+          </div>
+          <div class="row">
+            <div class="col-md-6 mb-3">{{ form.github_url.label(class="form-label") }}{{ form.github_url(class="form-control", style="background:rgba(255,255,255,0.04); border:1px solid var(--glass-border); color:var(--ice);") }}</div>
+            <div class="col-md-6 mb-3">{{ form.live_url.label(class="form-label") }}{{ form.live_url(class="form-control", style="background:rgba(255,255,255,0.04); border:1px solid var(--glass-border); color:var(--ice);") }}</div>
+          </div>
+          <div class="mb-3">{{ form.image.label(class="form-label") }}{{ form.image(class="form-control", style="background:rgba(255,255,255,0.04); border:1px solid var(--glass-border); color:var(--ice);") }}</div>
+          <div class="form-check">{{ form.featured(class="form-check-input") }}{{ form.featured.label(class="form-check-label") }}</div>
+        </div>
+        <div class="modal-footer" style="border-color:rgba(255,255,255,0.08);">
+          <button type="submit" class="btn-glow">Add Project</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Edit modals: kept OUTSIDE the table (a <div> directly inside <tbody> is invalid HTML
+     and some browsers silently relocate it, which can make a modal fail to open reliably). -->
+{% for p in projects %}
+<div class="modal fade" id="editModal{{ p.id }}" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content" style="background:var(--bg-panel); color:var(--ice); border:1px solid var(--glass-border);">
+      <form method="POST" action="{{ url_for('admin.edit_project', project_id=p.id) }}" enctype="multipart/form-data">
+        {{ form.hidden_tag() }}
+        <div class="modal-header" style="border-color:rgba(255,255,255,0.08);">
+          <h5 class="modal-title">Edit Project</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div class="mb-3"><label class="form-label">Title</label><input class="form-control" name="title" value="{{ p.title }}" required style="background:rgba(255,255,255,0.04); border:1px solid var(--glass-border); color:var(--ice);"></div>
+          <div class="mb-3"><label class="form-label">Description</label><textarea class="form-control" name="description" rows="3" required style="background:rgba(255,255,255,0.04); border:1px solid var(--glass-border); color:var(--ice);">{{ p.description }}</textarea></div>
+          <div class="row">
+            <div class="col-md-6 mb-3"><label class="form-label">Category</label>
+              <select class="form-select" name="category" style="background:rgba(255,255,255,0.04); border:1px solid var(--glass-border); color:var(--ice);">
+                {% for c in ["Python","Flask","Web","Automation","Dashboard","Other"] %}
+                <option value="{{ c }}" {{ 'selected' if c == p.category }}>{{ c }}</option>
+                {% endfor %}
+              </select>
+            </div>
+            <div class="col-md-6 mb-3"><label class="form-label">Tech Stack</label><input class="form-control" name="tech_stack" value="{{ p.tech_stack }}" style="background:rgba(255,255,255,0.04); border:1px solid var(--glass-border); color:var(--ice);"></div>
+          </div>
+          <div class="row">
+            <div class="col-md-6 mb-3"><label class="form-label">GitHub URL</label><input class="form-control" name="github_url" value="{{ p.github_url or '' }}" style="background:rgba(255,255,255,0.04); border:1px solid var(--glass-border); color:var(--ice);"></div>
+            <div class="col-md-6 mb-3"><label class="form-label">Live URL</label><input class="form-control" name="live_url" value="{{ p.live_url or '' }}" style="background:rgba(255,255,255,0.04); border:1px solid var(--glass-border); color:var(--ice);"></div>
+          </div>
+          <div class="mb-3"><label class="form-label">Replace Image</label><input class="form-control" type="file" name="image" style="background:rgba(255,255,255,0.04); border:1px solid var(--glass-border); color:var(--ice);"></div>
+          <div class="form-check"><input class="form-check-input" type="checkbox" name="featured" {{ 'checked' if p.featured }}><label class="form-check-label">Featured</label></div>
+        </div>
+        <div class="modal-footer" style="border-color:rgba(255,255,255,0.08);">
+          <button type="submit" class="btn-glow">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endfor %}
+{% endblock %}

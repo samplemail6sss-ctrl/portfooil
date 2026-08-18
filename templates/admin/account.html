@@ -1,0 +1,30 @@
+{% extends "admin/base.html" %}
+{% block title %}Account{% endblock %}
+
+{% block content %}
+<div class="admin-topbar">
+  <h2 style="margin:0;">Account Settings</h2>
+</div>
+
+<div class="glass" style="padding:34px; border-radius:20px; max-width:480px;">
+  <h5 class="mb-4">Change Password</h5>
+  <form method="POST" class="contact-form">
+    {{ form.hidden_tag() }}
+    <div class="mb-3">
+      {{ form.current_password.label }}
+      {{ form.current_password(class="form-control") }}
+    </div>
+    <div class="mb-3">
+      {{ form.new_password.label }}
+      {{ form.new_password(class="form-control") }}
+    </div>
+    <div class="mb-3">
+      {{ form.confirm_password.label }}
+      {{ form.confirm_password(class="form-control") }}
+    </div>
+    <button type="submit" class="btn-glow" style="width:100%; justify-content:center;">
+      <i class="fa-solid fa-key"></i> Update Password
+    </button>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "admin/base.html" %}
+{% block title %}Resume{% endblock %}
+
+{% block content %}
+<div class="admin-topbar">
+  <h2 style="margin:0;">Resume</h2>
+</div>
+
+<div class="glass" style="padding:34px; border-radius:20px; max-width:480px;">
+  <p style="color:var(--slate); font-size:0.9rem; margin-bottom:20px;">
+    Upload a PDF to replace the resume visitors download from the "Download Resume" button. This overwrites the existing file.
+  </p>
+  <form method="POST" enctype="multipart/form-data" class="contact-form">
+    {{ form.hidden_tag() }}
+    <div class="mb-3">
+      {{ form.resume_file.label }}
+      {{ form.resume_file(class="form-control") }}
+    </div>
+    <button type="submit" class="btn-glow" style="width:100%; justify-content:center;">
+      <i class="fa-solid fa-upload"></i> Upload Resume
+    </button>
+  </form>
+  <a href="{{ url_for('main.resume') }}" target="_blank" class="btn-ghost mt-3" style="width:100%; justify-content:center;">
+    <i class="fa-solid fa-eye"></i> View Current Resume
+  </a>
+</div>
+{% endblock %}

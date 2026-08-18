@@ -1,0 +1,58 @@
+{% extends "admin/base.html" %}
+{% block title %}Site Content{% endblock %}
+
+{% block content %}
+<div class="admin-topbar">
+  <h2 style="margin:0;">Site Content</h2>
+</div>
+
+<div class="glass mb-4" style="padding:28px; border-radius:20px;">
+  <h5 class="mb-3"><i class="fa-solid fa-image" style="color:var(--cyan); margin-right:8px;"></i>Homepage Photo</h5>
+  <div class="d-flex align-items-center gap-4 flex-wrap">
+    <img src="{{ PROFILE_PHOTO_URL }}" style="width:100px; height:130px; object-fit:cover; border-radius:12px; border:1px solid var(--glass-border);" alt="Current photo">
+    <form method="POST" action="{{ url_for('admin.upload_profile_photo') }}" enctype="multipart/form-data" style="flex:1; min-width:240px;">
+      {{ photo_form.hidden_tag() }}
+      {{ photo_form.photo(class="form-control mb-3") }}
+      <button type="submit" class="btn-glow"><i class="fa-solid fa-upload"></i> Update Photo</button>
+    </form>
+  </div>
+  <p style="color:var(--slate); font-size:0.82rem; margin:14px 0 0;">This photo appears in the hero section on your homepage and on the About page — updating it here replaces it everywhere automatically.</p>
+</div>
+
+<form method="POST" class="contact-form">
+  {{ form.hidden_tag() }}
+
+  <div class="glass mb-4" style="padding:28px; border-radius:20px;">
+    <h5 class="mb-3"><i class="fa-solid fa-house" style="color:var(--cyan); margin-right:8px;"></i>Homepage Hero</h5>
+    <div class="row g-3">
+      <div class="col-md-6">{{ form.hero_greeting.label }}{{ form.hero_greeting(class="form-control") }}</div>
+      <div class="col-md-6">{{ form.hero_name.label }}{{ form.hero_name(class="form-control") }}</div>
+      <div class="col-12">{{ form.hero_desc.label }}{{ form.hero_desc(class="form-control", rows="3") }}</div>
+    </div>
+  </div>
+
+  <div class="glass mb-4" style="padding:28px; border-radius:20px;">
+    <h5 class="mb-3"><i class="fa-solid fa-id-card" style="color:var(--cyan); margin-right:8px;"></i>About Page</h5>
+    <div class="row g-3">
+      <div class="col-12">{{ form.about_story_1.label }}{{ form.about_story_1(class="form-control", rows="3") }}</div>
+      <div class="col-12">{{ form.about_story_2.label }}{{ form.about_story_2(class="form-control", rows="3") }}</div>
+      <div class="col-md-6">{{ form.about_mission.label }}{{ form.about_mission(class="form-control") }}</div>
+      <div class="col-md-6">{{ form.about_vision.label }}{{ form.about_vision(class="form-control") }}</div>
+    </div>
+  </div>
+
+  <div class="glass mb-4" style="padding:28px; border-radius:20px;">
+    <h5 class="mb-3"><i class="fa-solid fa-address-book" style="color:var(--cyan); margin-right:8px;"></i>Contact &amp; Social Links</h5>
+    <div class="row g-3">
+      <div class="col-md-6">{{ form.email.label }}{{ form.email(class="form-control") }}</div>
+      <div class="col-md-6">{{ form.phone.label }}{{ form.phone(class="form-control") }}</div>
+      <div class="col-md-6">{{ form.whatsapp.label }}{{ form.whatsapp(class="form-control", placeholder="e.g. 919876543210") }}</div>
+      <div class="col-md-6">{{ form.github_url.label }}{{ form.github_url(class="form-control") }}</div>
+      <div class="col-md-6">{{ form.linkedin_url.label }}{{ form.linkedin_url(class="form-control") }}</div>
+      <div class="col-md-6">{{ form.instagram_url.label }}{{ form.instagram_url(class="form-control") }}</div>
+    </div>
+  </div>
+
+  <button type="submit" class="btn-glow"><i class="fa-solid fa-floppy-disk"></i> Save Changes</button>
+</form>
+{% endblock %}

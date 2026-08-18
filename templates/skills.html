@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Skills | {{ SITE_AUTHOR }}{% endblock %}
+
+{% block content %}
+<div class="page-header" data-aos="fade-up">
+  <div class="eyebrow" style="justify-content:center;">What I Work With</div>
+  <h1>My <span class="text-gradient">Skills</span></h1>
+  <p>Technologies and tools I use to build reliable software.</p>
+</div>
+
+<section class="section" style="padding-top:20px;">
+  <div class="section-inner">
+    <div class="row g-5">
+      {% for category, skills in categories.items() %}
+      <div class="col-md-6" data-aos="fade-up">
+        <div class="skill-category-title"><i class="fa-solid fa-layer-group" style="margin-right:8px;"></i>{{ category }}</div>
+        {% for s in skills %}
+        <div class="skill-row">
+          <div class="skill-row-top">
+            <span><i class="{{ s.icon }}"></i>{{ s.name }}</span>
+            <span>{{ s.proficiency }}%</span>
+          </div>
+          <div class="skill-bar-track">
+            <div class="skill-bar-fill" data-value="{{ s.proficiency }}"></div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

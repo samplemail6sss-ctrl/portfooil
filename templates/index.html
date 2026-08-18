@@ -1,0 +1,168 @@
+{% extends "base.html" %}
+{% block title %}{{ SITE_AUTHOR }} | Fresher Python Full Stack Developer{% endblock %}
+
+{% block content %}
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div id="particles-bg"></div>
+
+  <div class="hero-grid">
+    <div class="hero-copy" data-aos="fade-right">
+      <div class="hero-greeting">{{ HERO_GREETING }}</div>
+      <h1 class="hero-name">{{ HERO_NAME }}</h1>
+      <div class="hero-role"><span class="text-gradient">PYTHON</span> <span id="typed-role">Full Stack Developer</span></div>
+      <p class="hero-desc">{{ HERO_DESC }}</p>
+
+      <div class="hero-cta">
+        <a href="{{ url_for('main.resume') }}" class="btn-glow"><i class="fa-solid fa-download"></i> Download Resume</a>
+        <a href="{{ url_for('main.contact') }}" class="btn-ghost"><i class="fa-solid fa-paper-plane"></i> Let's Connect</a>
+      </div>
+
+      <div class="hero-badges">
+        <div class="glass hero-badge"><i class="fa-solid fa-rocket"></i><span>Personal Projects Built</span></div>
+        <div class="glass hero-badge"><i class="fa-solid fa-graduation-cap"></i><span>Fresher / Entry-Level</span></div>
+        <div class="glass hero-badge"><i class="fa-solid fa-bullseye"></i><span>Open To Work</span></div>
+        <div class="glass hero-badge"><i class="fa-solid fa-bolt"></i><span>Flask Enthusiast</span></div>
+      </div>
+
+      <div class="hero-social">
+        <a href="{{ SOCIAL_GITHUB }}" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i></a>
+        <a href="{{ SOCIAL_LINKEDIN }}" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="{{ SOCIAL_INSTAGRAM }}" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i></a>
+        <a href="mailto:{{ SITE_EMAIL }}"><i class="fa-solid fa-envelope"></i></a>
+        <a href="https://wa.me/{{ SITE_WHATSAPP }}" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i></a>
+      </div>
+    </div>
+
+    <div class="hero-visual" data-aos="fade-left">
+      <div class="orbit-ring r1"></div>
+      <div class="orbit-ring r2"></div>
+
+      <div class="orbit-icon i1"><i class="fa-brands fa-python"></i></div>
+      <div class="orbit-icon i2"><i class="fa-solid fa-flask"></i></div>
+      <div class="orbit-icon i3"><i class="fa-brands fa-js"></i></div>
+      <div class="orbit-icon i4"><i class="fa-brands fa-html5"></i></div>
+      <div class="orbit-icon i5"><i class="fa-brands fa-css3-alt"></i></div>
+      <div class="orbit-icon i6"><i class="fa-solid fa-database"></i></div>
+
+      <div class="portrait-frame">
+        <img src="{{ PROFILE_PHOTO_URL }}" alt="Gopinath S" onerror="this.src='https://placehold.co/400x520/0d1128/22d3ee?text=Gopinath+S'">
+      </div>
+
+      <div class="glass quote-card">
+        <i class="fa-solid fa-quote-left"></i>
+        <p style="margin:10px 0 0;">Code is not just what I write, it's how I <span class="highlight">solve problems</span>.</p>
+      </div>
+
+      <div class="hero-platform"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STATS STRIP ============ -->
+<div class="glass stats-strip" data-aos="fade-up">
+  <div class="stat-item"><i class="fa-solid fa-trophy"></i><div><strong>{{ featured_projects|length }}+</strong><span>Projects</span></div></div>
+  <div class="stat-item"><i class="fa-solid fa-graduation-cap"></i><div><strong>Fresher</strong><span>Entry-Level</span></div></div>
+  <div class="stat-item"><i class="fa-solid fa-bolt"></i><div><strong>Fast</strong><span>Learner</span></div></div>
+  <div class="stat-item"><i class="fa-solid fa-clock"></i><div><strong>Ready</strong><span>To Join</span></div></div>
+  <div class="stat-item"><i class="fa-solid fa-shield-halved"></i><div><strong>Clean</strong><span>Code</span></div></div>
+</div>
+
+<!-- ============ ABOUT SNAPSHOT ============ -->
+<section class="section">
+  <div class="section-inner">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6" data-aos="fade-right">
+        <div class="eyebrow">Who I Am</div>
+        <h2>Turning <span class="text-gradient">ideas</span> into working software</h2>
+        <p style="color:var(--slate); line-height:1.8; margin:20px 0 28px;">
+          {{ ABOUT_STORY_1 }}
+        </p>
+        <a href="{{ url_for('main.about') }}" class="btn-ghost">More About Me <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+      <div class="col-lg-6" data-aos="fade-left">
+        <div class="row g-3">
+          <div class="col-6">
+            <div class="glass card-hover" style="padding:26px;">
+              <i class="fa-brands fa-python" style="font-size:1.8rem; color:var(--cyan);"></i>
+              <h5 style="margin:16px 0 6px;">Python</h5>
+              <p style="color:var(--slate); font-size:0.85rem; margin:0;">Core language for backend logic &amp; automation</p>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="glass card-hover" style="padding:26px;">
+              <i class="fa-solid fa-flask" style="font-size:1.8rem; color:var(--violet);"></i>
+              <h5 style="margin:16px 0 6px;">Flask</h5>
+              <p style="color:var(--slate); font-size:0.85rem; margin:0;">Lightweight, scalable web applications</p>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="glass card-hover" style="padding:26px;">
+              <i class="fa-solid fa-database" style="font-size:1.8rem; color:var(--blue);"></i>
+              <h5 style="margin:16px 0 6px;">SQL / SQLite</h5>
+              <p style="color:var(--slate); font-size:0.85rem; margin:0;">Reliable relational data storage</p>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="glass card-hover" style="padding:26px;">
+              <i class="fa-solid fa-chart-line" style="font-size:1.8rem; color:#fbbf24;"></i>
+              <h5 style="margin:16px 0 6px;">Streamlit</h5>
+              <p style="color:var(--slate); font-size:0.85rem; margin:0;">Fast interactive data dashboards</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FEATURED PROJECTS ============ -->
+<section class="section" style="padding-top:0;">
+  <div class="section-inner">
+    <div class="section-head" data-aos="fade-up">
+      <div class="eyebrow">Featured Work</div>
+      <h2>Recent <span class="text-gradient">Projects</span></h2>
+      <p>A selection of personal and academic projects built with Python and Flask.</p>
+    </div>
+    <div class="row g-4">
+      {% for p in featured_projects %}
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="{{ loop.index0 * 80 }}">
+        <div class="glass project-card card-hover">
+          <div class="project-thumb">
+            <span class="project-tag">{{ p.category }}</span>
+            <img src="{{ asset_url(p.image) }}" alt="{{ p.title }}" onerror="this.src='https://placehold.co/500x320/0d1128/3b82f6?text={{ p.title|urlencode }}'">
+          </div>
+          <div class="project-body">
+            <h4>{{ p.title }}</h4>
+            <p>{{ p.description }}</p>
+            <div class="tech-pills">
+              {% for t in p.tech_list()[:4] %}<span class="tech-pill">{{ t }}</span>{% endfor %}
+            </div>
+            <div class="project-links">
+              {% if p.github_url %}<a href="{{ p.github_url }}" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Code</a>{% endif %}
+              {% if p.live_url %}<a href="{{ p.live_url }}" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live</a>{% endif %}
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    <div class="text-center mt-5" data-aos="fade-up">
+      <a href="{{ url_for('main.projects') }}" class="btn-glow">View All Projects <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="section" style="padding-top:0;">
+  <div class="section-inner">
+    <div class="glass text-center" style="padding:70px 40px; border-radius:32px;" data-aos="zoom-in">
+      <h2>Looking for a motivated fresher?</h2>
+      <p style="color:var(--slate); max-width:520px; margin:16px auto 32px;">I'd love to bring my Python &amp; Flask skills to your team. Let's talk about opportunities.</p>
+      <a href="{{ url_for('main.contact') }}" class="btn-glow">Get In Touch <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

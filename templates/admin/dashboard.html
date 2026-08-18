@@ -1,0 +1,60 @@
+{% extends "admin/base.html" %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="admin-topbar">
+  <div>
+    <h2 style="margin:0;">Dashboard</h2>
+    <p style="color:var(--slate); margin:4px 0 0;">Welcome back, {{ current_user.username }}.</p>
+  </div>
+</div>
+
+<div class="row g-4 mb-4">
+  <div class="col-md-3 col-6">
+    <div class="glass stat-card">
+      <div class="num text-gradient">{{ stats.total_projects }}</div>
+      <div class="lbl"><i class="fa-solid fa-diagram-project"></i> Total Projects</div>
+    </div>
+  </div>
+  <div class="col-md-3 col-6">
+    <div class="glass stat-card">
+      <div class="num text-gradient">{{ stats.total_messages }}</div>
+      <div class="lbl"><i class="fa-solid fa-envelope"></i> Total Messages</div>
+    </div>
+  </div>
+  <div class="col-md-3 col-6">
+    <div class="glass stat-card">
+      <div class="num text-gradient">{{ stats.unread_messages }}</div>
+      <div class="lbl"><i class="fa-solid fa-envelope-open-text"></i> Unread Messages</div>
+    </div>
+  </div>
+  <div class="col-md-3 col-6">
+    <div class="glass stat-card">
+      <div class="num text-gradient">{{ stats.total_education }}</div>
+      <div class="lbl"><i class="fa-solid fa-graduation-cap"></i> Education Entries</div>
+    </div>
+  </div>
+</div>
+
+<div class="glass" style="padding:26px; border-radius:20px;">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h5 style="margin:0;">Recent Messages</h5>
+    <a href="{{ url_for('admin.manage_messages') }}" style="color:var(--cyan); font-size:0.85rem;">View all <i class="fa-solid fa-arrow-right"></i></a>
+  </div>
+  <table class="admin-table">
+    <thead><tr><th>Name</th><th>Subject</th><th>Status</th><th>Received</th></tr></thead>
+    <tbody>
+      {% for m in recent_messages %}
+      <tr>
+        <td>{{ m.name }}</td>
+        <td>{{ m.subject }}</td>
+        <td>{% if m.is_read %}<span class="badge-soft badge-read">Read</span>{% else %}<span class="badge-soft badge-unread">Unread</span>{% endif %}</td>
+        <td style="color:var(--slate-dim);">{{ m.created_at.strftime('%d %b %Y') }}</td>
+      </tr>
+      {% else %}
+      <tr><td colspan="4" style="text-align:center; color:var(--slate-dim);">No messages yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

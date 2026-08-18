@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}Admin Dashboard{% endblock %} | {{ SITE_AUTHOR }}</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<style>
+  body { display:flex; min-height:100vh; }
+  .admin-sidebar { width:250px; flex-shrink:0; background:var(--bg-panel); border-right:1px solid rgba(255,255,255,0.06); padding:26px 18px; position:sticky; top:0; height:100vh; overflow-y:auto; }
+  .admin-sidebar a { display:flex; align-items:center; gap:12px; padding:12px 14px; border-radius:12px; color:var(--slate); font-size:0.92rem; margin-bottom:4px; transition:all 0.2s; }
+  .admin-sidebar a:hover, .admin-sidebar a.active { background:rgba(255,255,255,0.06); color:var(--ice); }
+  .admin-sidebar a i { width:18px; text-align:center; color:var(--cyan); }
+  .admin-main { flex:1; padding:34px 40px; max-width:100%; overflow-x:hidden; }
+  .admin-topbar { display:flex; justify-content:space-between; align-items:center; margin-bottom:30px; }
+  .stat-card { padding:24px; border-radius:18px; }
+  .stat-card .num { font-family:var(--font-display); font-size:2rem; font-weight:700; }
+  .stat-card .lbl { color:var(--slate); font-size:0.85rem; }
+  .admin-table { width:100%; border-collapse:collapse; }
+  .admin-table th { text-align:left; color:var(--slate-dim); font-size:0.78rem; text-transform:uppercase; letter-spacing:0.05em; padding:12px 14px; border-bottom:1px solid rgba(255,255,255,0.08); }
+  .admin-table td { padding:14px; border-bottom:1px solid rgba(255,255,255,0.05); font-size:0.9rem; vertical-align:middle; }
+  .badge-soft { padding:4px 10px; border-radius:999px; font-size:0.72rem; font-weight:600; }
+  .badge-unread { background:rgba(239,68,68,0.15); color:#f87171; }
+  .badge-read { background:rgba(34,211,238,0.12); color:var(--cyan); }
+  @media (max-width: 900px) { .admin-sidebar { display:none; } .admin-main { padding:24px; } }
+</style>
+{% block extra_css %}{% endblock %}
+</head>
+<body>
+
+<aside class="admin-sidebar">
+  <div class="brand mb-4" style="font-size:1.15rem;">Gopinath<span class="dot">.</span>S</div>
+  <a href="{{ url_for('admin.dashboard') }}" class="{{ 'active' if request.endpoint=='admin.dashboard' }}"><i class="fa-solid fa-gauge"></i> Dashboard</a>
+  <a href="{{ url_for('admin.manage_projects') }}" class="{{ 'active' if request.endpoint=='admin.manage_projects' }}"><i class="fa-solid fa-diagram-project"></i> Projects</a>
+  <a href="{{ url_for('admin.manage_education') }}" class="{{ 'active' if request.endpoint=='admin.manage_education' }}"><i class="fa-solid fa-graduation-cap"></i> Education</a>
+  <a href="{{ url_for('admin.manage_messages') }}" class="{{ 'active' if request.endpoint=='admin.manage_messages' }}"><i class="fa-solid fa-envelope"></i> Messages</a>
+  <a href="{{ url_for('admin.site_content') }}" class="{{ 'active' if request.endpoint=='admin.site_content' }}"><i class="fa-solid fa-pen-to-square"></i> Site Content</a>
+  <a href="{{ url_for('admin.resume') }}" class="{{ 'active' if request.endpoint=='admin.resume' }}"><i class="fa-solid fa-file-pdf"></i> Resume</a>
+  <a href="{{ url_for('admin.account') }}" class="{{ 'active' if request.endpoint=='admin.account' }}"><i class="fa-solid fa-user-shield"></i> Account</a>
+  <hr style="border-color:rgba(255,255,255,0.08); margin:18px 0;">
+  <a href="{{ url_for('main.home') }}" target="_blank"><i class="fa-solid fa-arrow-up-right-from-square"></i> View Site</a>
+  <a href="{{ url_for('admin.logout') }}"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+</aside>
+
+<main class="admin-main">
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+      <div class="glass" style="padding:14px 18px; border-radius:12px; font-size:0.9rem; margin-bottom:18px; border-left:3px solid var(--cyan);">{{ message }}</div>
+    {% endfor %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

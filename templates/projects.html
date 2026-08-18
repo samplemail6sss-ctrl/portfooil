@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Projects | {{ SITE_AUTHOR }}{% endblock %}
+
+{% block content %}
+<div class="page-header" data-aos="fade-up">
+  <div class="eyebrow" style="justify-content:center;">My Work</div>
+  <h1>All <span class="text-gradient">Projects</span></h1>
+  <p>{{ projects|length }} project{{ 's' if projects|length != 1 }} across Python, Flask, and automation.</p>
+</div>
+
+<section class="section" style="padding-top:20px;">
+  <div class="section-inner">
+
+    <form method="get" class="glass search-box" data-aos="fade-up">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input type="text" name="q" value="{{ search }}" placeholder="Search projects...">
+      <input type="hidden" name="category" value="{{ active_category }}">
+    </form>
+
+    <div class="filter-bar" data-aos="fade-up">
+      {% for cat in categories %}
+      <a href="{{ url_for('main.projects', category=cat, q=search) }}" class="filter-chip {{ 'active' if cat == active_category }}">{{ cat }}</a>
+      {% endfor %}
+    </div>
+
+    <div class="row g-4">
+      {% for p in projects %}
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="{{ (loop.index0 % 3) * 80 }}">
+        <div class="glass project-card card-hover">
+          <div class="project-thumb">
+            <span class="project-tag">{{ p.category }}</span>
+            <img src="{{ asset_url(p.image) }}" alt="{{ p.title }}" onerror="this.src='https://placehold.co/500x320/0d1128/3b82f6?text={{ p.title|urlencode }}'">
+          </div>
+          <div class="project-body">
+            <h4>{{ p.title }}</h4>
+            <p>{{ p.description }}</p>
+            <div class="tech-pills">
+              {% for t in p.tech_list() %}<span class="tech-pill">{{ t }}</span>{% endfor %}
+            </div>
+            <div class="project-links">
+              {% if p.github_url %}<a href="{{ p.github_url }}" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Code</a>{% endif %}
+              {% if p.live_url %}<a href="{{ p.live_url }}" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live</a>{% endif %}
+              {% if not p.github_url and not p.live_url %}<a href="{{ url_for('main.contact') }}"><i class="fa-solid fa-envelope"></i> Ask About This</a>{% endif %}
+            </div>
+          </div>
+        </div>
+      </div>
+      {% else %}
+      <div class="col-12 text-center" style="padding:60px 0; color:var(--slate);">
+        <i class="fa-solid fa-folder-open" style="font-size:2.5rem; margin-bottom:16px; display:block;"></i>
+        No projects found matching your search.
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

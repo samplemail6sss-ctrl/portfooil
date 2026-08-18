@@ -1,0 +1,23 @@
+Flask==3.0.3
+Flask-SQLAlchemy==3.1.1
+Flask-Login==0.6.3
+Flask-WTF==1.2.1
+WTForms==3.1.2
+Werkzeug==3.0.3
+python-dotenv==1.0.1
+gunicorn==22.0.0
+Pillow==10.4.0
+
+# Production database (Vercel/serverless): set DATABASE_URL to a Postgres
+# connection string (e.g. Neon, Supabase, or Vercel Postgres) and this driver
+# handles it. Not required for local SQLite development -- if this one
+# package fails to install locally (common on Windows without PostgreSQL's
+# pg_config installed), it's safe to ignore; just don't set DATABASE_URL to
+# a postgres:// URL until you fix it or deploy where it installs cleanly
+# (e.g. Vercel's Linux build environment installs it with no issues).
+psycopg2-binary==2.9.10
+
+# Optional external file storage (Vercel/serverless): set CLOUDINARY_URL to
+# enable persistent uploads for project images, profile photo, and resume.
+# Not required for local development (falls back to local disk).
+cloudinary==1.41.0

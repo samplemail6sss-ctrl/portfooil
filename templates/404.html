@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Page Not Found | {{ SITE_AUTHOR }}{% endblock %}
+
+{% block content %}
+<section class="hero" style="min-height:80vh;">
+  <div id="particles-bg"></div>
+  <div class="section-inner text-center" style="position:relative; z-index:2; margin:0 auto;">
+    <h1 class="text-gradient" style="font-size:clamp(4rem, 12vw, 8rem); margin-bottom:0;">404</h1>
+    <h2 style="margin-bottom:16px;">Page Not Found</h2>
+    <p style="color:var(--slate); max-width:420px; margin:0 auto 32px;">The page you're looking for doesn't exist or has been moved.</p>
+    <a href="{{ url_for('main.home') }}" class="btn-glow"><i class="fa-solid fa-house"></i> Back to Home</a>
+  </div>
+</section>
+{% endblock %}

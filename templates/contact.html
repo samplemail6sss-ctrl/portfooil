@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Contact | {{ SITE_AUTHOR }}{% endblock %}
+
+{% block content %}
+<div class="page-header" data-aos="fade-up">
+  <div class="eyebrow" style="justify-content:center;">Let's Talk</div>
+  <h1>Get In <span class="text-gradient">Touch</span></h1>
+  <p>Have an opportunity or role in mind? I'd love to hear from you.</p>
+</div>
+
+<section class="section" style="padding-top:20px;">
+  <div class="section-inner">
+    <div class="row g-5">
+      <div class="col-lg-5" data-aos="fade-right">
+        <div class="contact-info-item">
+          <div class="icon-box"><i class="fa-solid fa-envelope"></i></div>
+          <div><strong>Email</strong><br><span style="color:var(--slate);">{{ SITE_EMAIL }}</span></div>
+        </div>
+        <div class="contact-info-item">
+          <div class="icon-box"><i class="fa-solid fa-phone"></i></div>
+          <div><strong>Phone</strong><br><span style="color:var(--slate);">{{ SITE_PHONE }}</span></div>
+        </div>
+        <div class="contact-info-item">
+          <div class="icon-box"><i class="fa-brands fa-whatsapp"></i></div>
+          <div><strong>WhatsApp</strong><br><span style="color:var(--slate);">Chat instantly</span></div>
+        </div>
+        <div class="hero-social" style="margin-top:10px;">
+          <a href="{{ SOCIAL_GITHUB }}" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i></a>
+          <a href="{{ SOCIAL_LINKEDIN }}" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="{{ SOCIAL_INSTAGRAM }}" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i></a>
+        </div>
+      </div>
+
+      <div class="col-lg-7" data-aos="fade-left">
+        <form method="POST" class="glass contact-form" style="padding:36px;">
+          {{ form.hidden_tag() }}
+          <div class="row g-3">
+            <div class="col-md-6">
+              {{ form.name.label }}
+              {{ form.name(class="form-control", placeholder="Your name") }}
+            </div>
+            <div class="col-md-6">
+              {{ form.email.label }}
+              {{ form.email(class="form-control", placeholder="you@example.com") }}
+            </div>
+            <div class="col-12">
+              {{ form.subject.label }}
+              {{ form.subject(class="form-control", placeholder="What's this about?") }}
+            </div>
+            <div class="col-12">
+              {{ form.body.label }}
+              {{ form.body(class="form-control", rows="6", placeholder="What would you like to share?") }}
+            </div>
+          </div>
+          <button type="submit" class="btn-glow mt-4" style="width:100%; justify-content:center;">
+            <i class="fa-solid fa-paper-plane"></i> Send Message
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

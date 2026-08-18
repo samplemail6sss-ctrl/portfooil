@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}{{ SITE_NAME }}{% endblock %}</title>
+<meta name="description" content="{% block description %}{{ SITE_AUTHOR }} — {{ SITE_TAGLINE }}. Fresher Python Full Stack Developer skilled in Flask, SQL and web development.{% endblock %}">
+
+<!-- Open Graph -->
+<meta property="og:title" content="{{ SITE_NAME }}">
+<meta property="og:description" content="{{ SITE_TAGLINE }}">
+<meta property="og:type" content="website">
+<meta property="og:image" content="{{ PROFILE_PHOTO_URL }}">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ SITE_NAME }}">
+<meta name="twitter:description" content="{{ SITE_TAGLINE }}">
+
+<link rel="icon" href="{{ url_for('static', filename='images/favicon.png') }}">
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Bootstrap -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+<!-- Font Awesome -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+<!-- AOS -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.1/aos.css" rel="stylesheet">
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+{% block extra_css %}{% endblock %}
+</head>
+<body>
+
+<nav class="site-nav">
+  <a href="{{ url_for('main.home') }}" class="brand">Gopinath<span class="dot">.</span>S</a>
+  <div class="nav-links">
+    <a href="{{ url_for('main.home') }}" class="{{ 'active' if request.endpoint=='main.home' }}">Home</a>
+    <a href="{{ url_for('main.about') }}" class="{{ 'active' if request.endpoint=='main.about' }}">About</a>
+    <a href="{{ url_for('main.skills') }}" class="{{ 'active' if request.endpoint=='main.skills' }}">Skills</a>
+    <a href="{{ url_for('main.projects') }}" class="{{ 'active' if request.endpoint=='main.projects' }}">Projects</a>
+    <a href="{{ url_for('main.resume') }}">Resume</a>
+    <a href="{{ url_for('main.contact') }}" class="nav-cta">Contact</a>
+    <a href="{{ url_for('admin.login') }}" title="Admin Only — Restricted Access" style="padding:10px 12px; color:var(--slate-dim); font-size:0.9rem;"><i class="fa-solid fa-lock"></i></a>
+  </div>
+  <button class="nav-toggle" aria-label="Toggle menu"><i class="fa-solid fa-bars"></i></button>
+</nav>
+
+<!-- Flash messages -->
+<div style="position:fixed; top:90px; right:24px; z-index:2000; display:flex; flex-direction:column; gap:10px; max-width:340px;">
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% for category, message in messages %}
+    <div class="glass flash-toast" style="padding:14px 18px; border-radius:12px; font-size:0.9rem; border-left:3px solid var(--cyan); transition:opacity 0.4s;">
+      {{ message }}
+    </div>
+  {% endfor %}
+{% endwith %}
+</div>
+
+<main>
+{% block content %}{% endblock %}
+</main>
+
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div>
+      <h6 class="brand" style="margin-bottom:14px;">Gopinath<span class="dot">.</span>S</h6>
+      <p style="color:var(--slate); font-size:0.9rem; line-height:1.7; max-width:320px;">
+        Fresher Python Full Stack Developer building clean, reliable web applications with Flask.
+      </p>
+      <div class="hero-social" style="margin-top:20px;">
+        <a href="{{ SOCIAL_GITHUB }}" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i></a>
+        <a href="{{ SOCIAL_LINKEDIN }}" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="{{ SOCIAL_INSTAGRAM }}" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i></a>
+        <a href="mailto:gopinath1001srinivasan@gmail.com"><i class="fa-solid fa-envelope"></i></a>
+        <a href="https://wa.me/917904462834" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i></a>
+      </div>
+    </div>
+    <div>
+      <h6>Quick Links</h6>
+      <a href="{{ url_for('main.about') }}">About</a>
+      <a href="{{ url_for('main.skills') }}">Skills</a>
+      <a href="{{ url_for('main.projects') }}">Projects</a>
+      <a href="{{ url_for('main.contact') }}">Contact</a>
+    </div>
+    <div>
+      <h6>Resources</h6>
+      <a href="{{ url_for('main.resume') }}">Download Resume</a>
+      <a href="{{ SOCIAL_GITHUB }}" target="_blank" rel="noopener">GitHub</a>
+      <a href="{{ SOCIAL_LINKEDIN }}" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+    <div>
+      <h6>Get In Touch</h6>
+      <a href="mailto:{{ SITE_EMAIL }}">{{ SITE_EMAIL }}</a>
+      <a href="tel:{{ SITE_PHONE }}">{{ SITE_PHONE }}</a>
+      <a href="{{ url_for('main.contact') }}">Send a Message</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    &copy; {{ CURRENT_YEAR }} Gopinath S. All rights reserved.
+  </div>
+</footer>
+
+<button class="back-to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.1/aos.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.1.0/typed.umd.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/particles.js/2.0.0/particles.min.js"></script>
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% block title %}About | {{ SITE_AUTHOR }}{% endblock %}
+
+{% block content %}
+<div class="page-header" data-aos="fade-up">
+  <div class="eyebrow" style="justify-content:center;">Get To Know Me</div>
+  <h1>About <span class="text-gradient">Me</span></h1>
+  <p>My journey, mission, and what drives me as a developer.</p>
+</div>
+
+<section class="section" style="padding-top:20px;">
+  <div class="section-inner">
+    <div class="row g-5 align-items-center mb-5">
+      <div class="col-lg-5" data-aos="fade-right">
+        <div class="portrait-frame" style="margin:0 auto; width:min(340px, 90%);">
+          <img src="{{ PROFILE_PHOTO_URL }}" alt="{{ SITE_AUTHOR }}" onerror="this.src='https://placehold.co/400x520/0d1128/22d3ee?text=Gopinath+S'">
+        </div>
+      </div>
+      <div class="col-lg-7" data-aos="fade-left">
+        <div class="eyebrow">My Story</div>
+        <h2>From curiosity to <span class="text-gradient">code</span></h2>
+        <p style="color:var(--slate); line-height:1.85; margin:20px 0;">
+          {{ ABOUT_STORY_1 }}
+        </p>
+        <p style="color:var(--slate); line-height:1.85;">
+          {{ ABOUT_STORY_2 }}
+        </p>
+        <div class="row g-3 mt-3">
+          <div class="col-6">
+            <div class="glass" style="padding:20px;">
+              <div class="eyebrow" style="margin-bottom:6px;">Mission</div>
+              <p style="color:var(--slate); font-size:0.88rem; margin:0;">{{ ABOUT_MISSION }}</p>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="glass" style="padding:20px;">
+              <div class="eyebrow" style="margin-bottom:6px;">Vision</div>
+              <p style="color:var(--slate); font-size:0.88rem; margin:0;">{{ ABOUT_VISION }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-5">
+      <div class="col-lg-6" data-aos="fade-up">
+        <h3 class="mb-4"><i class="fa-solid fa-graduation-cap text-gradient" style="margin-right:10px;"></i>Education</h3>
+        <div class="timeline">
+          {% for edu in education %}
+          <div class="timeline-item">
+            <span class="period">{{ edu.period }}</span>
+            <h5>{{ edu.degree }}</h5>
+            {% if edu.institution %}<p style="color:var(--slate-dim); margin-bottom:4px; font-size:0.85rem;">{{ edu.institution }}</p>{% endif %}
+            <p>{{ edu.description }}</p>
+          </div>
+          {% else %}
+          <div class="timeline-item">
+            <p>Education details coming soon.</p>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+      <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
+        <h3 class="mb-4"><i class="fa-solid fa-road text-gradient" style="margin-right:10px;"></i>Journey</h3>
+        <div class="timeline">
+          <div class="timeline-item">
+            <span class="period">Year 1</span>
+            <h5>Learned Python &amp; Web Fundamentals</h5>
+            <p>Built small scripts and static websites to understand core programming and web concepts.</p>
+          </div>
+          <div class="timeline-item">
+            <span class="period">Year 2</span>
+            <h5>Started Building With Flask</h5>
+            <p>Built database-backed web apps and dashboards, learning to structure real projects end to end.</p>
+          </div>
+          <div class="timeline-item">
+            <span class="period">Today</span>
+            <h5>Ready To Contribute</h5>
+            <p>A fresher with a solid project portfolio, actively seeking a full-time Software Developer role.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-4 mt-3">
+      <div class="col-12" data-aos="fade-up">
+        <h3 class="mb-4"><i class="fa-solid fa-star text-gradient" style="margin-right:10px;"></i>Strengths</h3>
+      </div>
+      {% set strengths = [
+        ("fa-solid fa-code", "Clean Code", "Writing readable, maintainable code that's easy to extend."),
+        ("fa-solid fa-comments", "Communication", "Keeping teammates and mentors informed at every step."),
+        ("fa-solid fa-gauge-high", "Fast Delivery", "Efficient workflows that respect deadlines."),
+        ("fa-solid fa-bug", "Problem Solving", "Breaking down complex issues into manageable solutions.")
+      ] %}
+      {% for icon, title, desc in strengths %}
+      <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="{{ loop.index0 * 80 }}">
+        <div class="glass card-hover" style="padding:26px; height:100%;">
+          <i class="{{ icon }}" style="font-size:1.5rem; color:var(--cyan);"></i>
+          <h5 style="margin:16px 0 8px;">{{ title }}</h5>
+          <p style="color:var(--slate); font-size:0.85rem; margin:0;">{{ desc }}</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends "admin/base.html" %}
+{% block title %}Messages{% endblock %}
+
+{% block content %}
+<div class="admin-topbar">
+  <h2 style="margin:0;">Messages</h2>
+</div>
+
+<div class="glass" style="padding:10px 26px; border-radius:20px;">
+  <table class="admin-table">
+    <thead><tr><th>From</th><th>Subject</th><th>Message</th><th>Status</th><th>Date</th><th style="text-align:right;">Actions</th></tr></thead>
+    <tbody>
+      {% for m in messages %}
+      <tr>
+        <td><strong>{{ m.name }}</strong><br><span style="color:var(--slate-dim); font-size:0.8rem;">{{ m.email }}</span></td>
+        <td>{{ m.subject }}</td>
+        <td style="max-width:260px; color:var(--slate);">{{ m.body[:80] }}{% if m.body|length > 80 %}...{% endif %}</td>
+        <td>
+          {% if m.is_read %}<span class="badge-soft badge-read">Read</span>{% else %}<span class="badge-soft badge-unread">Unread</span>{% endif %}
+          {% if m.replied %}<span class="badge-soft badge-read" style="margin-left:4px;">Replied</span>{% endif %}
+        </td>
+        <td style="color:var(--slate-dim); font-size:0.82rem;">{{ m.created_at.strftime('%d %b, %I:%M %p') }}</td>
+        <td style="text-align:right; white-space:nowrap;">
+          <a href="mailto:{{ m.email }}" class="btn-ghost" style="padding:7px 12px; font-size:0.78rem;"><i class="fa-solid fa-reply"></i></a>
+          {% if not m.is_read %}
+          <form method="POST" action="{{ url_for('admin.mark_read', message_id=m.id) }}" style="display:inline;">
+            <button class="btn-ghost" style="padding:7px 12px; font-size:0.78rem;"><i class="fa-solid fa-envelope-open"></i></button>
+          </form>
+          {% endif %}
+          {% if not m.replied %}
+          <form method="POST" action="{{ url_for('admin.mark_replied', message_id=m.id) }}" style="display:inline;">
+            <button class="btn-ghost" style="padding:7px 12px; font-size:0.78rem;"><i class="fa-solid fa-check"></i></button>
+          </form>
+          {% endif %}
+          <form method="POST" action="{{ url_for('admin.delete_message', message_id=m.id) }}" style="display:inline;" onsubmit="return confirm('Delete this message?');">
+            <button class="btn-ghost" style="padding:7px 12px; font-size:0.78rem; color:#f87171; border-color:rgba(248,113,113,0.3);"><i class="fa-solid fa-trash"></i></button>
+          </form>
+        </td>
+      </tr>
+      {% else %}
+      <tr><td colspan="6" style="text-align:center; color:var(--slate-dim);">No messages yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
